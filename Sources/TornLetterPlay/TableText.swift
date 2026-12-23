@@ -8,7 +8,7 @@ extension LetterTable {
         func who(_ seat: Int) -> String { seat == viewer ? "You" : players[seat].name }
         func verb(_ seat: Int, _ you: String, _ other: String) -> String { seat == viewer ? you : other }
         func color(_ guess: Guess) -> String {
-            describingColors ? "the \(game.letter.board.colors[guess.color].point.spokenDescription)" : "this color"
+            describingColors ? game.letter.board.phrase(forColor: guess.color) : "this color"
         }
         func name(_ guess: Guess) -> String { game.letter.board.names[guess.name].root }
 
@@ -37,13 +37,32 @@ extension Board {
     /// A color in words, with its place among the others: enough to play without seeing it.
     public func description(ofColor cell: Int) -> String {
         let point = colors[cell].point
-        let lighter = colors.count { $0.point.lightness > point.lightness }
-        let bolder = colors.count { $0.point.chroma > point.chroma }
-        var text = "\(point.spokenDescription.capitalizedFirst). \(ordinal(lighter + 1, "lightest")), "
-        text += "\(ordinal(bolder + 1, "boldest"))"
+        var text = "\(point.everydayWord.capitalizedFirst). \(ranks(ofColor: cell).joined(separator: ", "))"
         // Pinks, browns, and olives belong to a hue word that people may not expect.
         if point.everydayWord != point.hueWord.rawValue { text += ". Counts as \(point.hueWord.withArticle)" }
         return text
+    }
+
+    /// A color as a phrase inside a sentence.
+    func phrase(forColor cell: Int) -> String {
+        "the \(colors[cell].point.everydayWord) that is \(ranks(ofColor: cell).joined(separator: " and "))"
+    }
+
+    /// The color's place in lightness and boldness, each counted from the nearer end, in the words
+    /// the scraps use. An absolute word such as "soft" could contradict a scrap, because the scraps
+    /// compare the colors on this board only.
+    func ranks(ofColor cell: Int) -> [String] {
+        [
+            rank(of: cell, by: \.lightness, high: "lightest", low: "darkest"),
+            rank(of: cell, by: \.chroma, high: "boldest", low: "softest"),
+        ]
+    }
+
+    private func rank(of cell: Int, by value: KeyPath<ColorPoint, Int>, high: String, low: String) -> String {
+        let own = colors[cell].point[keyPath: value]
+        let above = colors.count { $0.point[keyPath: value] > own }
+        let below = colors.count { $0.point[keyPath: value] < own }
+        return above <= below ? ordinal(above + 1, high) : ordinal(below + 1, low)
     }
 
     /// What a name is named after, and how long it is.

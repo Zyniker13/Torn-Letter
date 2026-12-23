@@ -118,6 +118,30 @@ import TornLetterCore
         #expect(table.line(for: event, viewer: nil, describingColors: true).contains("could it be the "))
     }
 
+    /// A player who can't see the colors must be able to apply every scrap from the words alone.
+    @Test(arguments: [UInt64(1), 2, 3]) func descriptionsAgreeWithTheScraps(seed: UInt64) throws {
+        let board = LetterTable(players: LetterTable.opponents(3, level: .clerk), seed: seed).game.letter.board
+        let half = Board.size / 2
+        func place(_ rank: String) throws -> Int { Int(rank.prefix(while: \.isNumber)) ?? 1 }
+        for scrap in ScrapCatalogue(board: board).colors {
+            let (axis, word, count): (Int, String, Int)
+            switch scrap.fact {
+            case .lightest(let size): (axis, word, count) = (0, "lightest", size)
+            case .darkest(let size): (axis, word, count) = (0, "darkest", size)
+            case .boldest(let size): (axis, word, count) = (1, "boldest", size)
+            case .softest(let size): (axis, word, count) = (1, "softest", size)
+            default: continue
+            }
+            for cell in board.colors.indices {
+                let rank = board.ranks(ofColor: cell)[axis]
+                let fromNearEnd = try place(rank)
+                let position = rank.hasSuffix(word) ? fromNearEnd : Board.size + 1 - fromNearEnd
+                #expect(scrap.allows.contains(cell) == (position <= count), "\(rank) against the \(count) \(word)")
+                #expect(fromNearEnd <= half)
+            }
+        }
+    }
+
     @Test func colorsAreDescribedInWords() {
         let board = LetterTable(players: LetterTable.opponents(3, level: .clerk), seed: 1).game.letter.board
         let descriptions = board.colors.indices.map(board.description(ofColor:))

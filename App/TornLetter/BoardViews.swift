@@ -156,7 +156,7 @@ struct NameList: View {
                     .strikethrough(!state.isOpen)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
-                    .opacity(state.isOpen ? 1 : 0.6)
+                    .opacity(state.isOpen || state.isSelected ? 1 : 0.7)
                 Spacer(minLength: 0)
                 HStack(spacing: -5) {
                     ForEach(state.seals, id: \.self) { SealMark(seat: $0, size: 16) }

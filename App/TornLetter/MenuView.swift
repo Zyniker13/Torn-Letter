@@ -61,7 +61,7 @@ struct MenuView: View {
             .shadow(color: .black.opacity(0.22), radius: 3, y: 2)
             VStack(spacing: 4) {
                 Text("Torn Letter").font(.system(size: 42, weight: .bold, design: .serif))
-                Text("One color, one name, and everyone holds a piece.")
+                Text("One color, one name,\nand everyone holds a piece.")
                     .font(.book(.subheadline, weight: .regular).italic())
                     .multilineTextAlignment(.center)
             }
@@ -177,7 +177,7 @@ struct SettingsView: View {
                 Section {
                     Toggle("Color words on the chart", isOn: $model.preferences.showsColorWords)
                 } footer: {
-                    Text("Tapping a color always describes it in words: how light and how bold it is, and its hue.")
+                    Text("Tapping a color always describes it in words: its hue, how light it is, and how bold it is.")
                 }
                 Section("About the Names") {
                     Text(
