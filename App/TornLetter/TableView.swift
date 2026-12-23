@@ -16,7 +16,11 @@ struct TableView: View {
                 let isWide = space.size.width >= 820
                 VStack(spacing: 0) {
                     header(table, isWide: isWide)
-                    if isWide { wide(table, height: space.size.height) } else { compact(table, height: space.size.height) }
+                    if isWide {
+                        wide(table, height: space.size.height)
+                    } else {
+                        compact(table, height: space.size.height)
+                    }
                 }
             }
             .overlay { if let seat = model.handOffSeat { HandOffView(model: model, name: table.players[seat].name) } }
