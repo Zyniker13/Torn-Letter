@@ -31,6 +31,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.puzzle-games
         UILaunchScreen:
           UIColorName: Surround
         UISupportedInterfaceOrientations:
@@ -50,6 +51,8 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
+        # The Mac App Store takes sandboxed apps only. The game needs no other permission.
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": TornLetter/TornLetter-macOS.entitlements
         CODE_SIGN_STYLE: Automatic
   TornLetterTests:
     type: bundle.unit-test
