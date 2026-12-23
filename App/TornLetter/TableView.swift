@@ -159,8 +159,11 @@ struct TableView: View {
             }
             .padding(.horizontal, 8)
             .frame(minHeight: 36)
-            .background(Capsule().fill(isActive ? Color("Panel") : .clear))
-            .overlay(Capsule().strokeBorder(Color("Ink"), lineWidth: isActive ? 2 : 0))
+            .background {
+                if isActive {
+                    Capsule().fill(Color("Ink")).overlay { Capsule().fill(Color("Panel")).padding(2) }
+                }
+            }
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)

@@ -71,6 +71,8 @@ struct MenuView: View {
             .padding(.horizontal, 20)
         }
         .frame(maxWidth: 420, minHeight: 170)
+        // The paper would otherwise stretch to fill a tall screen.
+        .fixedSize(horizontal: false, vertical: true)
         .padding(.top, 20)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
