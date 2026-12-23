@@ -1,5 +1,7 @@
 #if os(macOS)
     import AppKit
+    // Named here because it is what lets a test attach `Data`; AppKit alone does not bring that in.
+    import Foundation
     import SwiftUI
     import Testing
 
