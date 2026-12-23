@@ -94,8 +94,8 @@ struct ColorChart: View {
                                 .lineLimit(1)
                         }
                     }
-                    .padding(.horizontal, state.isOpen ? 3 : 15)
-                    .padding(.vertical, state.isOpen ? 3 : 12)
+                    .padding(.horizontal, state.isOpen ? 3 : max(15, cellHeight * 0.18))
+                    .padding(.vertical, state.isOpen ? 3 : cellHeight * 0.28)
                 sealRow(state.seals)
             }
             .frame(maxWidth: .infinity, minHeight: cellHeight, maxHeight: cellHeight)

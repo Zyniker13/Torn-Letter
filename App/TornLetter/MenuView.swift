@@ -12,29 +12,31 @@ struct MenuView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 26) {
-                title
-                VStack(spacing: 10) {
-                    if model.canContinue {
-                        button("Continue Letter", "continue", isMain: true) { model.continueLetter() }
+        GeometryReader { space in
+            ScrollView {
+                VStack(spacing: 26) {
+                    title
+                    VStack(spacing: 10) {
+                        if model.canContinue {
+                            button("Continue Letter", "continue", isMain: true) { model.continueLetter() }
+                        }
+                        button("New Letter", "new-letter", isMain: !model.canContinue) { sheet = .newLetter }
+                        button(model.isDailyPlayed ? "Today’s Letter (Played)" : "Today’s Letter", "daily") {
+                            model.startDaily()
+                        }
+                        .disabled(model.isDailyPlayed)
+                        button("First Lesson", "lesson") { model.startLesson() }
+                        button("How to Play", "how-to-play") { sheet = .howToPlay }
+                        button("Settings", "settings") { sheet = .settings }
                     }
-                    button("New Letter", "new-letter", isMain: !model.canContinue) { sheet = .newLetter }
-                    button(model.isDailyPlayed ? "Today’s Letter (Played)" : "Today’s Letter", "daily") {
-                        model.startDaily()
+                    .frame(maxWidth: 340)
+                    if model.record.played > 0 {
+                        Text("Solved \(model.record.solved) of \(model.record.played) letters").font(.subheadline)
                     }
-                    .disabled(model.isDailyPlayed)
-                    button("First Lesson", "lesson") { model.startLesson() }
-                    button("How to Play", "how-to-play") { sheet = .howToPlay }
-                    button("Settings", "settings") { sheet = .settings }
                 }
-                .frame(maxWidth: 340)
-                if model.record.played > 0 {
-                    Text("Solved \(model.record.solved) of \(model.record.played) letters").font(.subheadline)
-                }
+                .padding(24)
+                .frame(maxWidth: .infinity, minHeight: space.size.height)
             }
-            .padding(24)
-            .frame(maxWidth: .infinity)
         }
         .sheet(item: $sheet) { sheet in
             Group {

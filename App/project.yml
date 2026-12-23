@@ -89,3 +89,12 @@ schemes:
       targets:
         - TornLetterTests
         - TornLetterUITests
+  # The UI tests run on the iPhone and the iPad only, so the Mac has a scheme without them.
+  # Otherwise a Mac test run would build them, and the app, for a real iPhone.
+  TornLetterMac:
+    build:
+      targets:
+        TornLetter: all
+    test:
+      targets:
+        - TornLetterTests

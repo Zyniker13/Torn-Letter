@@ -16,7 +16,7 @@ struct TableView: View {
                 let isWide = space.size.width >= 820
                 VStack(spacing: 0) {
                     header(table, isWide: isWide)
-                    if isWide { wide(table) } else { compact(table, height: space.size.height) }
+                    if isWide { wide(table, height: space.size.height) } else { compact(table, height: space.size.height) }
                 }
             }
             .overlay { if let seat = model.handOffSeat { HandOffView(model: model, name: table.players[seat].name) } }
@@ -76,12 +76,17 @@ struct TableView: View {
         }
     }
 
-    private func wide(_ table: LetterTable) -> some View {
-        HStack(alignment: .top, spacing: 20) {
+    /// The board grows to fill a tall screen, such as an iPad held upright.
+    private func wide(_ table: LetterTable, height: CGFloat) -> some View {
+        // What is left for the chart and the names after the header and the gaps.
+        let space = height - 130
+        let colorHeight = min(max(space * 0.45 / 4, 64), 104)
+        let nameHeight = min(max(space * 0.55 / 8 - 2, 38), 60)
+        return HStack(alignment: .top, spacing: 20) {
             ScrollView {
                 VStack(spacing: 16) {
-                    ColorChart(model: model, board: table.game.letter.board, cellHeight: 72)
-                    NameList(model: model, board: table.game.letter.board, rowHeight: 40)
+                    ColorChart(model: model, board: table.game.letter.board, cellHeight: colorHeight)
+                    NameList(model: model, board: table.game.letter.board, rowHeight: nameHeight)
                 }
                 .padding(.vertical, 12)
             }

@@ -16,10 +16,10 @@ simulator() {
         { echo "no $1 simulator" >&2; exit 1; }
 }
 
-run() {  # run <name> <xcodebuild arguments...>
-    local name="$1"
-    shift
-    (cd App && xcodebuild -project TornLetter.xcodeproj -scheme TornLetter -derivedDataPath "$derived" \
+run() {  # run <name> <scheme> <xcodebuild arguments...>
+    local name="$1" scheme="$2"
+    shift 2
+    (cd App && xcodebuild -project TornLetter.xcodeproj -scheme "$scheme" -derivedDataPath "$derived" \
         -resultBundlePath "$results/$name.xcresult" "$@") >"$results/$name.log" 2>&1 || {
         grep -E "error:|Test Case.*failed|✘|\*\* .* FAILED" "$results/$name.log" | sort -u | head -60 >&2
         tail -25 "$results/$name.log" >&2
@@ -37,20 +37,20 @@ run() {  # run <name> <xcodebuild arguments...>
 if [ "$part" = iphone ] || [ "$part" = all ]; then
     phone=$(simulator "iPhone [0-9]+")
     xcrun simctl bootstatus "$phone" -b >/dev/null
-    run iphone -destination "id=$phone" test
+    run iphone TornLetter -destination "id=$phone" test
 fi
 if [ "$part" = ipad ] || [ "$part" = all ]; then
     pad=$(simulator "iPad")
     xcrun simctl bootstatus "$pad" -b >/dev/null
-    run ipad -destination "id=$pad" -only-testing:TornLetterUITests test
+    run ipad TornLetter -destination "id=$pad" -only-testing:TornLetterUITests test
 fi
 if [ "$part" = mac ] || [ "$part" = all ]; then
     swift test
-    run mac -destination "platform=macOS" -only-testing:TornLetterTests CODE_SIGN_IDENTITY=- test
+    run mac TornLetterMac -destination "platform=macOS" CODE_SIGN_IDENTITY=- test
 fi
 if [ "$part" = archive ] || [ "$part" = all ]; then
     for system in iOS macOS; do
-        run "archive-$system" -configuration Release -destination "generic/platform=$system" \
+        run "archive-$system" TornLetter -configuration Release -destination "generic/platform=$system" \
             -archivePath "$results/$system.xcarchive" CODE_SIGNING_ALLOWED=NO archive
     done
 fi
