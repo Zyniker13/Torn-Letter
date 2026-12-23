@@ -8,7 +8,7 @@ import TornLetterPlay
 
 @MainActor
 @Suite struct GameModelTests {
-    private func model(_ arguments: String...) -> GameModel {
+    private func makeModel(_ arguments: String...) -> GameModel {
         GameModel(launch: LaunchOptions(["--fresh", "--fast"] + arguments))
     }
 
@@ -26,18 +26,18 @@ import TornLetterPlay
     }
 
     @Test func theFirstLaunchOpensTheLesson() {
-        let model = model()
+        let model = makeModel()
         #expect(model.lesson != nil)
         #expect(model.table != nil)
         model.finishLesson()
         #expect(model.lesson == nil)
         #expect(model.table == nil)
         #expect(model.isLessonDone)
-        #expect(self.model("--skip-lesson").lesson == nil)
+        #expect(makeModel("--skip-lesson").lesson == nil)
     }
 
     @Test func aLetterPlaysToItsEnd() async throws {
-        let model = model("--skip-lesson", "--seed", "4")
+        let model = makeModel("--skip-lesson", "--seed", "4")
         model.startLetter(players: threePlayers)
         #expect(model.canContinue)
         while !model.isSolved {
@@ -63,7 +63,7 @@ import TornLetterPlay
     }
 
     @Test func aSharedDeviceIsHandedOverBeforeScrapsShow() throws {
-        let model = model("--skip-lesson", "--seed", "4")
+        let model = makeModel("--skip-lesson", "--seed", "4")
         model.startLetter(players: ["Alice", "Bob", "Carol"].map { Player(name: $0, kind: .person) })
         let first = try #require(model.handOffSeat)
         #expect(model.view == nil)
@@ -78,7 +78,7 @@ import TornLetterPlay
     }
 
     @Test func leavingAndContinuingKeepsTheLetter() async throws {
-        let model = model("--skip-lesson", "--seed", "4")
+        let model = makeModel("--skip-lesson", "--seed", "4")
         model.startLetter(players: threePlayers)
         try await wait(for: model) { $0.isViewersMove }
         let table = model.table
@@ -89,7 +89,7 @@ import TornLetterPlay
     }
 
     @Test func aRefusedMoveChangesNothing() async throws {
-        let model = model("--skip-lesson", "--seed", "4")
+        let model = makeModel("--skip-lesson", "--seed", "4")
         model.startLetter(players: threePlayers)
         try await wait(for: model) { $0.isViewersMove }
         let table = model.table
