@@ -1,0 +1,100 @@
+name: TornLetter
+options:
+  createIntermediateGroups: true
+  developmentLanguage: en
+packages:
+  TornLetterPackage:
+    path: ..
+  ColorBook:
+    path: ../Packages/ColorBook
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+targets:
+  TornLetter:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - TornLetter
+    dependencies:
+      - package: TornLetterPackage
+        products: [TornLetterCore, TornLetterBots, TornLetterPlay]
+      - package: ColorBook
+    info:
+      path: TornLetter/Info.plist
+      properties:
+        CFBundleDisplayName: Torn Letter
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: Surround
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        # A placeholder until the App Store record exists.
+        PRODUCT_BUNDLE_IDENTIFIER: com.bristleconeit.torn-letter
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGN_STYLE: Automatic
+  TornLetterTests:
+    type: bundle.unit-test
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - TornLetterTests
+    dependencies:
+      - target: TornLetter
+      - package: TornLetterPackage
+        products: [TornLetterCore, TornLetterBots, TornLetterPlay]
+      - package: ColorBook
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.bristleconeit.torn-letter.tests
+        # XcodeGen writes the iPhone path here, but a Mac app keeps its program in Contents/MacOS.
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/TornLetter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TornLetter
+        BUNDLE_LOADER: $(TEST_HOST)
+  TornLetterUITests:
+    type: bundle.ui-testing
+    supportedDestinations: [iOS]
+    sources:
+      - TornLetterUITests
+    dependencies:
+      - target: TornLetter
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.bristleconeit.torn-letter.uitests
+        TEST_TARGET_NAME: TornLetter
+schemes:
+  TornLetter:
+    build:
+      targets:
+        TornLetter: all
+    test:
+      targets:
+        - TornLetterTests
+        - TornLetterUITests
+  # The UI tests run on the iPhone and the iPad only, so the Mac has a scheme without them.
+  # Otherwise a Mac test run would build them, and the app, for a real iPhone.
+  TornLetterMac:
+    build:
+      targets:
+        TornLetter: all
+    test:
+      targets:
+        - TornLetterTests

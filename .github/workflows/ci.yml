@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Lint
+        run: scripts/lint.sh
+      - name: Test
+        run: swift test
+      - name: Play 40 letters with every table size and level
+        run: swift run -c release torn-letter-sim 40
+
+  apple:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [iphone, ipad, mac, archive]
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install XcodeGen
+        run: command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - name: Checks
+        run: scripts/test-apple.sh ${{ matrix.part }}
+      - name: Upload the results and screenshots
+        if: always() && matrix.part != 'archive'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: ${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .build/results
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: ignore
