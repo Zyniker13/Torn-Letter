@@ -19,9 +19,8 @@
 ## Not Done
 
 - **Play on a real device.** Only simulators have run the app.
-
 - **Play with real people.** Only bots have finished whole letters. The lesson's length, the pace of the computer players, and how hard each level feels all need people.
 - **Online play.** It needs an App Store record for Game Center.
 - **Sound.**
-- **Release work.** The bundle ID in `App/project.yml` is a placeholder. Signing, the store page, and the age check are still to come.
+- **Release work.** Signing, the store page, and the age check are still to come.
 - **Color accuracy.** The colors were measured from a scan of one old copy of the book.

@@ -31,6 +31,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.puzzle-games
         UILaunchScreen:
           UIColorName: Surround
         UISupportedInterfaceOrientations:
@@ -44,12 +45,14 @@ targets:
           - UIInterfaceOrientationLandscapeRight
     settings:
       base:
-        # A placeholder until the App Store record exists.
-        PRODUCT_BUNDLE_IDENTIFIER: com.bristleconeit.torn-letter
+        # Registered with Apple. It can never change once the App Store record uses it.
+        PRODUCT_BUNDLE_IDENTIFIER: com.bristleconeit.game061
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
+        # The Mac App Store takes sandboxed apps only. The game needs no other permission.
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": TornLetter/TornLetter-macOS.entitlements
         CODE_SIGN_STYLE: Automatic
   TornLetterTests:
     type: bundle.unit-test
@@ -64,7 +67,7 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.bristleconeit.torn-letter.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.bristleconeit.game061.tests
         # XcodeGen writes the iPhone path here, but a Mac app keeps its program in Contents/MacOS.
         TEST_HOST: $(BUILT_PRODUCTS_DIR)/TornLetter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TornLetter
         BUNDLE_LOADER: $(TEST_HOST)
@@ -78,7 +81,7 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.bristleconeit.torn-letter.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.bristleconeit.game061.uitests
         TEST_TARGET_NAME: TornLetter
 schemes:
   TornLetter:
