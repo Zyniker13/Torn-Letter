@@ -9,6 +9,8 @@
 - A letter of the day, the same for everyone
 - Saved letters, a notebook of what each rival could still hold, spoken descriptions, and color words on the chart
 - Layouts for iPhone, iPad, and Mac
+- Sounds for questions, answers, seals, and calls, with a setting to turn them off
+- Apple's age check at launch. The game asks, and changes nothing with the answer.
 
 ## Checked
 
@@ -21,6 +23,5 @@
 - **Play on a real device.** Only simulators have run the app.
 - **Play with real people.** Only bots have finished whole letters. The lesson's length, the pace of the computer players, and how hard each level feels all need people.
 - **Online play.** It needs an App Store record for Game Center.
-- **Sound.**
-- **Release work.** Signing, the store page, and the age check are still to come.
+- **Release work.** The store page is still to come. Apple's age check has never been seen on a real device.
 - **Color accuracy.** The colors were measured from a scan of one old copy of the book.

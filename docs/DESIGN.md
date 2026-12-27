@@ -77,3 +77,7 @@ No seat has a steady advantage. At a table with one bot of each level, the schol
 ## Parts from Elsewhere
 
 The seeded random generator, and the rule that players and bots see only a filtered view of the game, come from Parlor, a card-table app by the same owner. The colors and names come from ColorBook (`Packages/ColorBook`).
+
+## The Age Check
+
+Some places have laws that make every app ask Apple, at launch, whether an age check applies. The game asks, and changes nothing with the answer: it has no servers, accounts, or age-limited content. It never sees, stores, or sends an age. In the United States it asks everyone, because Apple can't yet say on every system who has to be asked.

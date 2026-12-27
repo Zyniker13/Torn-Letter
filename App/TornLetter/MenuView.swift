@@ -179,6 +179,9 @@ struct SettingsView: View {
                     }
                 }
                 Section {
+                    Toggle("Sounds", isOn: $model.preferences.hasSound)
+                }
+                Section {
                     Toggle("Color words on the chart", isOn: $model.preferences.showsColorWords)
                 } footer: {
                     Text("Tapping a color always describes it in words: its hue, how light it is, and how bold it is.")

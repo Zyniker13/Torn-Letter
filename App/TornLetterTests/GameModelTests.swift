@@ -106,4 +106,29 @@ import TornLetterPlay
             Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 12, day: 3, hour: 12)))
         #expect(GameModel.dayNumber(date) == 20_261_203)
     }
+
+    @Test func movesMakeSoundsUnlessTheyAreOff() {
+        for hasSound in [true, false] {
+            var heard: [Cue] = []
+            let model = GameModel(launch: LaunchOptions(["--fresh", "--fast"])) { heard.append($0) }
+            model.preferences.hasSound = hasSound
+            model.nextLessonStep()
+            if let scrap = model.view?.ownColorScrap { model.tapScrap(scrap) }
+            guard let marked = model.lesson?.marked else {
+                Issue.record("the lesson marks a question")
+                return
+            }
+            #expect(model.play(.ask(seat: Lesson.rival, marked)))
+            #expect(heard == (hasSound ? [.sealed] : []))
+        }
+    }
+
+    @Test func settingsFromAnEarlierVersionAreKept() throws {
+        let old = Data(#"{"playerName":"Alice","pace":"quick","showsColorWords":true}"#.utf8)
+        let settings = try JSONDecoder().decode(Preferences.self, from: old)
+        #expect(settings.playerName == "Alice")
+        #expect(settings.pace == .quick)
+        #expect(settings.showsColorWords)
+        #expect(settings.hasSound)
+    }
 }

@@ -30,11 +30,14 @@ final class GameModel {
 
     private let options: LaunchOptions
     private let store: GameStore
+    /// Makes a sound. The tests listen here.
+    private let sound: (Cue) -> Void
     private var savedTable: LetterTable?
     private var botTask: Task<Void, Never>?
 
-    init(launch options: LaunchOptions = LaunchOptions()) {
+    init(launch options: LaunchOptions = LaunchOptions(), sound: @escaping (Cue) -> Void = { _ in }) {
         self.options = options
+        self.sound = sound
         store = GameStore(keeps: !options.isFresh)
         record = store.load(PlayerRecord.self, .record) ?? PlayerRecord()
         preferences = store.load(Preferences.self, .preferences) ?? Preferences()
@@ -193,6 +196,7 @@ final class GameModel {
         guard let viewer, var changed = table else { return false }
         if var lesson {
             guard lesson.play(move) else { return false }
+            playSound(from: table, to: lesson.table)
             self.lesson = lesson
             table = lesson.table
             clearSelection()
@@ -207,6 +211,7 @@ final class GameModel {
 
     private func accept(_ changed: LetterTable) {
         let heard = table?.game.events.count ?? 0
+        playSound(from: table, to: changed)
         table = changed
         for event in changed.game.events.dropFirst(heard) {
             AccessibilityNotification.Announcement(
@@ -214,6 +219,13 @@ final class GameModel {
             ).post()
         }
         if changed.game.winner == nil { keep(changed) } else { finish(changed) }
+    }
+
+    /// A move can make several things happen at once. The last is the one that matters.
+    private func playSound(from old: LetterTable?, to new: LetterTable) {
+        let heard = old?.game.events.count ?? 0
+        guard preferences.hasSound, let event = new.game.events.dropFirst(heard).last else { return }
+        sound(Cue(event))
     }
 
     private func keep(_ table: LetterTable?) {

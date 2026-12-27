@@ -2,7 +2,14 @@ import SwiftUI
 
 @main
 struct TornLetterApp: App {
-    @State private var model = GameModel(launch: LaunchOptions(ProcessInfo.processInfo.arguments))
+    @State private var model: GameModel
+
+    init() {
+        let sounds = Sounds()
+        _model = State(
+            initialValue: GameModel(
+                launch: LaunchOptions(ProcessInfo.processInfo.arguments), sound: { sounds.play($0) }))
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -52,5 +59,6 @@ struct RootView: View {
             }
         }
         .foregroundStyle(Color("Ink"))
+        .launchAgeCheck()
     }
 }

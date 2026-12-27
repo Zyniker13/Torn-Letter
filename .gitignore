@@ -5,3 +5,4 @@ DerivedData/
 *.xcresult/
 .DS_Store
 .env
+App/Config/Signing.xcconfig
