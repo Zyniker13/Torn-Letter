@@ -35,6 +35,8 @@ targets:
       path: TornLetter/Info.plist
       properties:
         CFBundleDisplayName: Torn Letter
+        # The Mac's menu bar shows this one.
+        CFBundleName: Torn Letter
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
