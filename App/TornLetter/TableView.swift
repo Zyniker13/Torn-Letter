@@ -114,7 +114,7 @@ struct TableView: View {
     private func header(_ table: LetterTable, isWide: Bool) -> some View {
         HStack(spacing: 8) {
             Button {
-                if !model.isSolved {
+                if !model.isSolved, model.farID == nil {
                     isLeaving = true
                 } else if model.lesson == nil {
                     model.leaveTable()

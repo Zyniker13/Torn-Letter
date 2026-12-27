@@ -7,7 +7,7 @@ struct MenuView: View {
     @State private var sheet: Sheet?
 
     enum Sheet: String, Identifiable {
-        case newLetter, howToPlay, settings
+        case newLetter, online, howToPlay, settings
         var id: String { rawValue }
     }
 
@@ -25,6 +25,7 @@ struct MenuView: View {
                             model.startDaily()
                         }
                         .disabled(model.isDailyPlayed)
+                        button(onlineTitle, "online") { sheet = .online }
                         button("First Lesson", "lesson") { model.startLesson() }
                         button("How to Play", "how-to-play") { sheet = .howToPlay }
                         button("Settings", "settings") { sheet = .settings }
@@ -42,6 +43,7 @@ struct MenuView: View {
             Group {
                 switch sheet {
                 case .newLetter: NewLetterView(model: model)
+                case .online: FarLettersView(model: model)
                 case .howToPlay: HowToPlayView()
                 case .settings: SettingsView(model: model)
                 }
@@ -51,6 +53,11 @@ struct MenuView: View {
                 .frame(minWidth: 520, minHeight: 520)
             #endif
         }
+    }
+
+    private var onlineTitle: String {
+        let count = model.online.desk.turnsWaiting
+        return count == 0 ? "Play Online" : "Play Online (\(count) Waiting)"
     }
 
     private var title: some View {
@@ -179,6 +186,9 @@ struct SettingsView: View {
                     }
                 }
                 Section {
+                    Toggle("Sounds", isOn: $model.preferences.hasSound)
+                }
+                Section {
                     Toggle("Color words on the chart", isOn: $model.preferences.showsColorWords)
                 } footer: {
                     Text("Tapping a color always describes it in words: its hue, how light it is, and how bold it is.")
@@ -227,6 +237,11 @@ struct HowToPlayView: View {
             "The Notebook",
             "The notebook lists every scrap a rival could still hold, given what they have said. Tap one to see which "
                 + "colors or names it allows."
+        ),
+        (
+            "Online",
+            "Play Online sends a letter from device to device. Everyone moves when it suits them. If somebody leaves, or "
+                + "takes longer than a week, a computer player takes over their seat."
         ),
         (
             "Hues",

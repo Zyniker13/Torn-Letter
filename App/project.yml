@@ -7,6 +7,9 @@ packages:
     path: ..
   ColorBook:
     path: ../Packages/ColorBook
+  AgeCheck:
+    url: https://github.com/BITS-Freeware/bits-age-check
+    exactVersion: 0.2.0
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -18,20 +21,27 @@ targets:
   TornLetter:
     type: application
     supportedDestinations: [iOS, macOS]
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
     sources:
       - TornLetter
     dependencies:
       - package: TornLetterPackage
         products: [TornLetterCore, TornLetterBots, TornLetterPlay]
       - package: ColorBook
+      - package: AgeCheck
     info:
       path: TornLetter/Info.plist
       properties:
         CFBundleDisplayName: Torn Letter
+        # The Mac's menu bar shows this one.
+        CFBundleName: Torn Letter
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.puzzle-games
+        NSGKFriendListUsageDescription: Torn Letter shows your Game Center friends so that you can invite them to a letter.
         UILaunchScreen:
           UIColorName: Surround
         UISupportedInterfaceOrientations:
@@ -51,8 +61,7 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
-        # The Mac App Store takes sandboxed apps only. The game needs no other permission.
-        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": TornLetter/TornLetter-macOS.entitlements
+        CODE_SIGN_ENTITLEMENTS: $(APP_ENTITLEMENTS)
         CODE_SIGN_STYLE: Automatic
   TornLetterTests:
     type: bundle.unit-test
@@ -73,7 +82,7 @@ targets:
         BUNDLE_LOADER: $(TEST_HOST)
   TornLetterUITests:
     type: bundle.ui-testing
-    supportedDestinations: [iOS]
+    supportedDestinations: [iOS, macOS]
     sources:
       - TornLetterUITests
     dependencies:
@@ -92,12 +101,3 @@ schemes:
       targets:
         - TornLetterTests
         - TornLetterUITests
-  # The UI tests run on the iPhone and the iPad only, so the Mac has a scheme without them.
-  # Otherwise a Mac test run would build them, and the app, for a real iPhone.
-  TornLetterMac:
-    build:
-      targets:
-        TornLetter: all
-    test:
-      targets:
-        - TornLetterTests

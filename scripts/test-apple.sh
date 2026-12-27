@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The Mac checks: the app's unit and UI tests on an iPhone simulator, UI tests on an iPad
-# simulator, package and unit tests on the Mac, and unsigned Release archives.
+# The Mac checks: the app's unit and UI tests on an iPhone simulator and the Mac, UI tests on
+# an iPad simulator, package tests on the Mac, and unsigned Release archives.
 #   scripts/test-apple.sh [iphone|ipad|mac|archive]   one part, or all of them
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -46,7 +46,7 @@ if [ "$part" = ipad ] || [ "$part" = all ]; then
 fi
 if [ "$part" = mac ] || [ "$part" = all ]; then
     swift test
-    run mac TornLetterMac -destination "platform=macOS" CODE_SIGN_IDENTITY=- test
+    run mac TornLetter -destination "platform=macOS" CODE_SIGN_IDENTITY=- test
 fi
 if [ "$part" = archive ] || [ "$part" = all ]; then
     for system in iOS macOS; do

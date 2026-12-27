@@ -28,6 +28,18 @@ struct Preferences: Codable, Equatable {
     var playerName = "You"
     var pace: Pace = .steady
     var showsColorWords = false
+    var hasSound = true
+
+    init() {}
+
+    /// Settings saved by an earlier version lack the newer ones, which then start as usual.
+    init(from decoder: any Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        playerName = try saved.decodeIfPresent(String.self, forKey: .playerName) ?? playerName
+        pace = try saved.decodeIfPresent(Pace.self, forKey: .pace) ?? pace
+        showsColorWords = try saved.decodeIfPresent(Bool.self, forKey: .showsColorWords) ?? showsColorWords
+        hasSound = try saved.decodeIfPresent(Bool.self, forKey: .hasSound) ?? hasSound
+    }
 }
 
 /// Everything the app keeps between launches, in the app's own storage on this device.
@@ -54,5 +66,9 @@ struct GameStore {
         case record = "record.v1"
         case preferences = "preferences.v1"
         case lessonDone = "lesson.done.v1"
+        /// Moves in far letters that haven't been sent yet.
+        case farOutbox = "far.outbox.v1"
+        /// How much of each far letter the player has seen.
+        case farSeen = "far.seen.v1"
     }
 }

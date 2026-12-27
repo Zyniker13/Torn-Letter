@@ -37,6 +37,9 @@ struct ActionPanel: View {
             if let guess = event?.guess {
                 GuessView(board: board, color: guess.color, name: guess.name)
             }
+            if let state = model.farState, state != .yours {
+                Text(state.text).font(.subheadline).accessibilityIdentifier("far-state")
+            }
         }
     }
 

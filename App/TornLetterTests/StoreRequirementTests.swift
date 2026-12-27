@@ -9,6 +9,11 @@ import Testing
         #expect(category == "public.app-category.puzzle-games")
     }
 
+    /// Without this the app stops when it asks for Game Center friends.
+    @Test func theAppSaysWhyItListsFriends() {
+        #expect(Bundle.main.object(forInfoDictionaryKey: "NSGKFriendListUsageDescription") is String)
+    }
+
     /// The app keeps letters and settings in `UserDefaults`, which Apple wants a reason for.
     @Test func thePrivacyManifestCoversSavedSettings() throws {
         let url = try #require(Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
