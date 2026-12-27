@@ -137,7 +137,7 @@ struct NewFarLetterView: View {
             } footer: {
                 Text(
                     (3...5).contains(people + bots)
-                        ? "People counts you." : "A letter needs three to five players.")
+                        ? "You are one of the people." : "A letter needs three to five players.")
             }
             Section {
                 Picker("Computer players", selection: $level) {

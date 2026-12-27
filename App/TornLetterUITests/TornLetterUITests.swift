@@ -145,14 +145,22 @@ final class TornLetterUITests: XCTestCase {
     }
 
     private func audit() throws {
+        // One run then lists everything there is to fix.
+        continueAfterFailure = true
+        defer { continueAfterFailure = false }
         // Labels and traits. The chart's swatches are the game itself, so contrast is checked by
         // eye instead.
         #if os(macOS)
             try app.performAccessibilityAudit(for: .sufficientElementDescription) { issue in
                 // SwiftUI's layout shows up as groups on a Mac. VoiceOver reads what is in them, so
                 // only a group with nothing in it needs words of its own.
-                guard let element = issue.element, element.elementType == .group else { return false }
-                return element.descendants(matching: .any).count > 0
+                guard let element = issue.element else { return false }
+                switch element.elementType {
+                case .group: return element.descendants(matching: .any).count > 0
+                // The system adds its own empty one, even on a Mac without a Touch Bar.
+                case .touchBar: return true
+                default: return false
+                }
             }
         #else
             try app.performAccessibilityAudit(for: [.sufficientElementDescription, .trait])
