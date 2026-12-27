@@ -34,6 +34,10 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the rules and the reasons for them, and
 | `Packages/ColorBook` | Colors, names, and the seeded random generator, shared by several games: never edit it here |
 | `App` | The SwiftUI app for iPhone, iPad, and Mac |
 
+## Web Pages
+
+This game has no public web page yet. When it gets one, list its address here, for every site that has one, and update every page on the list, release notes included, whenever a release or another change that visitors can see goes public.
+
 ## License
 
 All rights reserved. See [LICENSE](LICENSE).
