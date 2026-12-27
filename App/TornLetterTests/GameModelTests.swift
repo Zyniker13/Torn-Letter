@@ -131,4 +131,58 @@ import TornLetterPlay
         #expect(settings.showsColorWords)
         #expect(settings.hasSound)
     }
+
+    @Test func aFarLetterPlaysToItsEnd() async throws {
+        let model = makeModel("--skip-lesson", "--far", "--seed", "5")
+        model.online.watch()
+        try await wait(for: model) { $0.online.desk.isOpen }
+        let setup = FarLetter.Setup(seed: model.newSeed(), people: 3, bots: 1, level: .apprentice)
+        let id = try #require(await model.online.desk.begin(setup, inviting: []))
+        model.openFar(id)
+        #expect(model.viewer == 0)
+        #expect(!model.canContinue, "a far letter isn't kept as this device's own")
+        var rng = SeededRNG(seed: 1)
+        var lastCount = 0
+        while !model.isSolved {
+            try await wait(for: model) { $0.isViewersMove || $0.isSolved }
+            guard model.isViewersMove, let view = model.view, let table = model.table else { break }
+            #expect(model.handOffSeat == nil)
+            #expect(table.game.events.count >= lastCount, "the table never goes back")
+            lastCount = table.game.events.count
+            let move = try #require(Bot(level: .clerk).move(view, rng: &rng))
+            #expect(model.play(move))
+        }
+        #expect(model.isSolved)
+        #expect(model.table?.origin == .far)
+        #expect(model.record == PlayerRecord())
+        model.leaveTable()
+        try await wait(for: model) { $0.online.desk.rows.first?.isOver == true }
+        await model.leaveFar(id)
+        #expect(model.online.desk.rows.isEmpty)
+    }
+
+    @Test func leavingAFarLetterStopsItOnTheScreenOnly() async throws {
+        let model = makeModel("--skip-lesson", "--far", "--seed", "5")
+        model.online.watch()
+        try await wait(for: model) { $0.online.desk.isOpen }
+        let setup = FarLetter.Setup(seed: 5, people: 2, bots: 1, level: .apprentice)
+        let id = try #require(await model.online.desk.begin(setup, inviting: []))
+        model.openFar(id)
+        #expect(model.play(.ask(seat: 1, Guess(color: 0, name: 0))))
+        model.leaveTable()
+        // Bob answers, and asks in return.
+        try await wait(for: model) { $0.online.desk.turnsWaiting == 1 }
+        #expect(model.table == nil)
+        model.openFar(id)
+        try await wait(for: model) { $0.isViewersMove }
+        #expect(model.table?.game == model.online.desk.letter(id)?.game)
+    }
+
+    @Test func signedOutThereAreNoFarLetters() async throws {
+        let model = makeModel("--skip-lesson")
+        model.online.watch()
+        await model.online.desk.refresh()
+        #expect(!model.online.desk.isOpen)
+        #expect(await model.online.desk.begin(.init(seed: 1, people: 9, bots: 0, level: .clerk), inviting: []) == nil)
+    }
 }

@@ -39,6 +39,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.puzzle-games
+        NSGKFriendListUsageDescription: Torn Letter shows your Game Center friends so that you can invite them to a letter.
         UILaunchScreen:
           UIColorName: Surround
         UISupportedInterfaceOrientations:
@@ -79,7 +80,7 @@ targets:
         BUNDLE_LOADER: $(TEST_HOST)
   TornLetterUITests:
     type: bundle.ui-testing
-    supportedDestinations: [iOS]
+    supportedDestinations: [iOS, macOS]
     sources:
       - TornLetterUITests
     dependencies:
@@ -98,12 +99,3 @@ schemes:
       targets:
         - TornLetterTests
         - TornLetterUITests
-  # The UI tests run on the iPhone and the iPad only, so the Mac has a scheme without them.
-  # Otherwise a Mac test run would build them, and the app, for a real iPhone.
-  TornLetterMac:
-    build:
-      targets:
-        TornLetter: all
-    test:
-      targets:
-        - TornLetterTests

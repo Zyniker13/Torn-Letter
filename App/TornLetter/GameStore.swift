@@ -66,5 +66,9 @@ struct GameStore {
         case record = "record.v1"
         case preferences = "preferences.v1"
         case lessonDone = "lesson.done.v1"
+        /// Moves in far letters that haven't been sent yet.
+        case farOutbox = "far.outbox.v1"
+        /// How much of each far letter the player has seen.
+        case farSeen = "far.seen.v1"
     }
 }

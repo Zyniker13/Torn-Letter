@@ -1,6 +1,6 @@
 # Torn Letter
 
-A deduction game for three to five players on iPhone, iPad, and Mac. Computer players can fill any of the seats.
+A deduction game for three to five players on iPhone, iPad, and Mac. Computer players can fill any of the seats. People can share one device, or play from their own through Game Center.
 
 An artist wrote to order one last color, and the letter was torn up. The table shows 24 colors and 24 names. One color and its real name are the answer. Each player holds two scraps of the letter: one true fact about the color, and one about the name. Together, all the scraps fit only one answer.
 
@@ -29,7 +29,7 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the rules and the reasons for them, and
 | --- | --- |
 | `Sources/TornLetterCore` | The board, the scraps, dealing, and the rules |
 | `Sources/TornLetterBots` | The computer players, who see only what a person in their seat would |
-| `Sources/TornLetterPlay` | A table of people and bots, the lesson, and the words the screen shows |
+| `Sources/TornLetterPlay` | A table of people and bots, the lesson, letters between devices, and the words the screen shows |
 | `Sources/torn-letter-sim` | The command-line simulator |
 | `Packages/ColorBook` | Colors, names, and the seeded random generator, shared by several games: never edit it here |
 | `App` | The SwiftUI app for iPhone, iPad, and Mac |

@@ -26,6 +26,8 @@ public enum Origin: Hashable, Sendable, Codable {
     /// The letter everyone gets on one day, written as year, month, and day: 20261223.
     case daily(Int)
     case lesson
+    /// Played with people on other devices.
+    case far
 }
 
 /// One letter being played on this device. It can be saved at any moment and picked up later.
@@ -42,6 +44,14 @@ public struct LetterTable: Hashable, Sendable, Codable {
         game = Game(letter: Dealer.deal(pool: pool, seats: players.count, seed: seed), firstSeat: firstSeat)
         // A separate stream, so what the bots do never shows how the letter was dealt.
         rng = SeededRNG(seed: SeededRNG.dealSeed(sessionSeed: seed, index: 1))
+    }
+
+    /// A letter played with people on other devices. `FarLetter` makes the moves; this shows them.
+    init(far game: Game, players: [Player]) {
+        origin = .far
+        self.players = players
+        self.game = game
+        rng = SeededRNG(seed: 0)
     }
 
     /// The letter of the day: three players, two clerks, and the same letter for everyone.

@@ -81,3 +81,14 @@ The seeded random generator, and the rule that players and bots see only a filte
 ## The Age Check
 
 Some places have laws that make every app ask Apple, at launch, whether an age check applies. The game asks, and changes nothing with the answer: it has no servers, accounts, or age-limited content. It never sees, stores, or sends an age. In the United States it asks everyone, because Apple can't yet say on every system who has to be asked.
+
+## Online Play
+
+People elsewhere play by Game Center's turn-based matches, a move at a time, whenever it suits them.
+
+- **What travels.** The deal's seed and the list of moves. Every device deals the letter again and replays the moves by the rules, so a damaged or altered letter is refused.
+- **What a cheat could do.** The seed gives away the whole letter, so someone who took the app apart could read it. There is no server to keep it from them. The screen and the computer players still see only one seat.
+- **Computer players.** Whoever holds the turn makes their moves. The choices depend only on the letter so far, so every device would make the same ones.
+- **Leaving.** A week without a move, or giving up, hands the seat to a computer player called a stand-in. The others play on.
+- **No answers on their own.** The app never answers for a person, even when only one answer is true. A pause only ever before some answers would tell the table that both scraps had ruled the guess out.
+- **Versions.** `FarLetter.version` goes up whenever dealing, the rules, or the computer players change, because two versions must never play one letter differently. An older app asks for an update.

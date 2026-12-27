@@ -7,11 +7,11 @@
 
     @testable import TornLetter
 
-    /// The UI tests run on the iPhone and the iPad only, so this draws the Mac window and attaches
-    /// the pictures to the results for a person to look at.
+    /// Draws the Mac window at its smallest and its usual size, and attaches the pictures to the
+    /// results for a person to look at.
     @MainActor
     @Suite struct MacWindowTests {
-        @Test(arguments: [NSSize(width: 940, height: 680), NSSize(width: 1120, height: 760)])
+        @Test(arguments: [NSSize(width: 900, height: 600), NSSize(width: 1120, height: 760)])
         func theWindowDrawsTheMenuAndTheTable(size: NSSize) async throws {
             let model = GameModel(launch: LaunchOptions(["--fresh", "--fast", "--skip-lesson"]))
             try await draw(model, size: size, name: "mac-menu-\(Int(size.width))")

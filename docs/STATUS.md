@@ -10,18 +10,19 @@
 - Saved letters, a notebook of what each rival could still hold, spoken descriptions, and color words on the chart
 - Layouts for iPhone, iPad, and Mac
 - Sounds for questions, answers, seals, and calls, with a setting to turn them off
+- Online play for two to five people through Game Center, with computer players in the other seats and stand-ins for anyone who leaves
 - Apple's age check at launch. The game asks, and changes nothing with the answer.
 
 ## Checked
 
 - The rules, the bots, and the lesson: `swift test`, on Linux and on a Mac.
-- The iPhone and the iPad: UI tests in the simulator play the whole lesson, start a letter, and run an accessibility audit.
-- The Mac: unit tests run in the app and draw the menu and the table, but nothing clicks through the Mac app yet.
+- The iPhone, the iPad, and the Mac: UI tests play the whole lesson, start a letter, and run an accessibility audit.
+- Online play: package tests play whole letters between two to five people, with lost connections, people who leave, and people who run out of time. They use a stand-in for Game Center.
 
 ## Not Done
 
 - **Play on a real device.** Only simulators have run the app.
 - **Play with real people.** Only bots have finished whole letters. The lesson's length, the pace of the computer players, and how hard each level feels all need people.
-- **Online play.** It needs an App Store record for Game Center.
+- **Game Center itself.** Online play needs a try between two real accounts, in a signed build.
 - **Release work.** The store page is still to come. Apple's age check has never been seen on a real device.
 - **Color accuracy.** The colors were measured from a scan of one old copy of the book.
